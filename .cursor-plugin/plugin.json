@@ -1,0 +1,21 @@
+{
+  "name": "robase-sms",
+  "version": "1.0.0",
+  "description": "Send and verify SMS OTPs and transactional SMS through Robase's hosted MCP server. Prepaid credits; NG, GH, KE, ZA, GB, BJ, CI, US.",
+  "author": {
+    "name": "Robase"
+  },
+  "homepage": "https://docs.robase.dev/guides/ai-agents",
+  "keywords": ["sms", "otp", "mcp", "robase"],
+  "variables": {
+    "type": "object",
+    "properties": {
+      "ROBASE_API_KEY": {
+        "type": "string",
+        "title": "Robase API key",
+        "description": "Agent API key (robe_agent_…) from Dashboard → API keys at https://robase.dev/app/api-keys. Same workspace scope as REST; revoke it there to stop every tool call."
+      }
+    },
+    "required": ["ROBASE_API_KEY"]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "robase": {
+      "url": "https://api.robase.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ROBASE_API_KEY}"
+      }
+    }
+  }
+}

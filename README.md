@@ -1,0 +1,43 @@
+# Robase SMS — Cursor plugin
+
+Connects Cursor to Robase's hosted MCP server at `https://api.robase.dev/mcp`
+(Streamable HTTP). Nothing runs locally; the plugin only carries the remote URL
+and the header template.
+
+## Setup
+
+1. Create an **Agent** API key in [Dashboard → API keys](https://robase.dev/app/api-keys).
+2. Install the plugin, then set `ROBASE_API_KEY` under Plugins → Configure.
+   The value is never stored in this repository — `mcp.json` only holds the
+   `${ROBASE_API_KEY}` placeholder.
+3. Revoke the key in the dashboard to stop every tool call on the next request.
+
+## Tools
+
+| Tool | Effect |
+| --- | --- |
+| `get_pricing` | Read-only. Price list; `listed:true` marks the priced markets. |
+| `send_otp` | Spends credits. Sends a one-time passcode. |
+| `verify_otp` | Checks a code against an `otp_id`. |
+| `get_otp` | Read-only. Status and delivery timeline; the code is never returned. |
+| `send_sms` | Spends credits. Transactional SMS (receipts, alerts, order updates). |
+| `get_sms` | Read-only. Status and delivery timeline. |
+
+`send_otp` and `send_sms` are annotated `destructiveHint: true`; keep tool
+approval on for them until you decide otherwise. There are no top-up or
+account-management tools — on `insufficient_credits` a human tops up in the
+dashboard.
+
+Priced markets are NG, GH, KE, ZA, GB, BJ, CI and US. Call `get_pricing` rather
+than assuming a destination is available.
+
+Full guide: <https://docs.robase.dev/guides/ai-agents>.
+
+## Links
+
+- Marketing: https://robase.dev/mcp
+- Docs: https://docs.robase.dev/guides/ai-agents
+- Privacy: https://robase.dev/privacy
+- Blog: https://robase.dev/blog/hosted-mcp-ai-agents-sms-otp
+
+Claim lock: eight priced markets only; no delivery-rate percentages; no payment tools in MCP. Ads NGN 0.
