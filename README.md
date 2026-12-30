@@ -22,6 +22,7 @@ and the header template.
 | `get_otp` | Read-only. Status and delivery timeline; the code is never returned. |
 | `send_sms` | Spends credits. Transactional SMS (receipts, alerts, order updates). |
 | `get_sms` | Read-only. Status and delivery timeline. |
+| `list_sender_ids` | Read-only. The approved sender IDs. `send_otp` and `send_sms` take one as `sender_id`. |
 | `list_requests` | Read-only. API requests of the workspace, newest first. |
 | `get_request` | Read-only. One request with masked headers and bodies. |
 | `list_events` | Read-only. Webhook events Robase sent. |
