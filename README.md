@@ -22,6 +22,14 @@ and the header template.
 | `get_otp` | Read-only. Status and delivery timeline; the code is never returned. |
 | `send_sms` | Spends credits. Transactional SMS (receipts, alerts, order updates). |
 | `get_sms` | Read-only. Status and delivery timeline. |
+| `list_requests` | Read-only. API requests of the workspace, newest first. |
+| `get_request` | Read-only. One request with masked headers and bodies. |
+| `list_events` | Read-only. Webhook events Robase sent. |
+| `get_event` | Read-only. One event with each delivery attempt. |
+| `get_sandbox_inbox` | Read-only. Messages the sandbox accepted. Test keys only. |
+
+A test key (`robe_test_`) works here: no phone gets a message and no real
+credit is spent. Use one while you build.
 
 `send_otp` and `send_sms` are annotated `destructiveHint: true`; keep tool
 approval on for them until you decide otherwise. There are no top-up or
