@@ -20,7 +20,7 @@ and the header template.
 | `send_otp` | Spends credits. Sends a one-time passcode. |
 | `verify_otp` | Checks a code against an `otp_id`. |
 | `get_otp` | Read-only. Status and delivery timeline; the code is never returned. |
-| `send_sms` | Spends credits. Transactional SMS (receipts, alerts, order updates). |
+| `send_sms` | Spends credits. Transactional SMS (receipts, alerts, order updates). Set `type` to `marketing` for offers and greetings. |
 | `get_sms` | Read-only. Status and delivery timeline. |
 | `list_requests` | Read-only. API requests of the workspace, newest first. |
 | `get_request` | Read-only. One request with masked headers and bodies. |
