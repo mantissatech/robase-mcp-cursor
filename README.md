@@ -29,7 +29,9 @@ and the header template.
 | `get_event` | Read-only. One event with each delivery attempt. |
 | `get_sandbox_inbox` | Read-only. Messages the sandbox accepted. Test keys only. |
 | `list_email_domains` | Read-only. The sending domains and their status. |
-| `send_email` | Spends credits. Sends one email from a verified domain. |
+| `list_email_templates` | Read-only. The email templates and their status. |
+| `get_email_template` | Read-only. One template with its variables. |
+| `send_email` | Spends credits. Sends one email from a verified domain, with its own content or a published template. |
 | `get_email` | Read-only. One email and its last event. |
 | `cancel_email` | Stops a scheduled email and refunds its credits. |
 
