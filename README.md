@@ -28,14 +28,21 @@ and the header template.
 | `list_events` | Read-only. Webhook events Robase sent. |
 | `get_event` | Read-only. One event with each delivery attempt. |
 | `get_sandbox_inbox` | Read-only. Messages the sandbox accepted. Test keys only. |
+| `list_email_domains` | Read-only. The sending domains and their status. |
+| `send_email` | Spends credits. Sends one email from a verified domain. |
+| `get_email` | Read-only. One email and its last event. |
+| `cancel_email` | Stops a scheduled email and refunds its credits. |
 
 A test key (`robe_test_`) works here: no phone gets a message and no real
 credit is spent. Use one while you build.
 
-`send_otp` and `send_sms` are annotated `destructiveHint: true`; keep tool
-approval on for them until you decide otherwise. There are no top-up or
+`send_otp`, `send_sms` and `send_email` are annotated `destructiveHint: true`;
+keep tool approval on for them until you decide otherwise. There are no top-up or
 account-management tools — on `insufficient_credits` a human tops up in the
 dashboard.
+
+The email tools need an API key with the `email:send` scope and a verified
+sending domain. A human adds the domain in the dashboard.
 
 Priced markets are NG, GH, KE, ZA, GB, BJ, CI and US. Call `get_pricing` rather
 than assuming a destination is available.
