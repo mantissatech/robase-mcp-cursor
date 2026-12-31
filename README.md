@@ -31,6 +31,7 @@ and the header template.
 | `list_email_domains` | Read-only. The sending domains and their status. |
 | `list_email_templates` | Read-only. The email templates and their status. |
 | `get_email_template` | Read-only. One template with its variables. |
+| `send_otp_email` | Spends credits. Sends a one-time passcode to an email address. Shown only when codes by email are on. |
 | `send_email` | Spends credits. Sends one email from a verified domain, with its own content or a published template. |
 | `get_email` | Read-only. One email and its last event. |
 | `cancel_email` | Stops a scheduled email and refunds its credits. |
@@ -38,7 +39,7 @@ and the header template.
 A test key (`robe_test_`) works here: no phone gets a message and no real
 credit is spent. Use one while you build.
 
-`send_otp`, `send_sms` and `send_email` are annotated `destructiveHint: true`;
+`send_otp`, `send_otp_email`, `send_sms` and `send_email` are annotated `destructiveHint: true`;
 keep tool approval on for them until you decide otherwise. There are no top-up or
 account-management tools — on `insufficient_credits` a human tops up in the
 dashboard.
